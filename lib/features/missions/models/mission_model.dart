@@ -127,16 +127,14 @@ class MissionModel {
 
   bool get isAccepted => _normalizedStatus == 'acceptee';
 
-  bool get isProposed =>
-      _normalizedStatus == 'nouvelle' ||
-      _normalizedStatus == 'proposee';
+  bool get isProposed => _normalizedStatus == 'proposee';
 
   bool get isStarted =>
       _normalizedStatus == 'en cours' ||
       _normalizedStatus == 'en_cours';
 
   bool get isCompleted =>
-      _normalizedStatus == 'terminee';
+      _normalizedStatus == 'validee';
 
   bool get hasClockedIn => clockInAt != null;
 

@@ -80,11 +80,43 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
     );
   }
 
+  DateTime get _missionEnd {
+    final parts = widget.mission.end.split(':');
+
+    final hour = int.tryParse(parts[0]) ?? 0;
+    final minute = parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0;
+    final second = parts.length > 2 ? int.tryParse(parts[2]) ?? 0 : 0;
+
+    return DateTime(
+      widget.mission.date.year,
+      widget.mission.date.month,
+      widget.mission.date.day,
+      hour,
+      minute,
+      second,
+    );
+  }
+
   DateTime get _startAvailableAt =>
       _missionStart.subtract(const Duration(minutes: 5));
 
   bool get _canStart =>
       _isAccepted && !DateTime.now().isBefore(_startAvailableAt);
+
+  DateTime get _endAvailableAt =>
+      _missionEnd.subtract(const Duration(minutes: 5));
+
+  bool get _canClockOut =>
+      (_hasClockedIn || _isStarted) &&
+      !_hasClockedOut &&
+      !_isCompleted &&
+      !DateTime.now().isBefore(_endAvailableAt);
+
+  Duration get _remainingBeforeEnd {
+    final remaining = _endAvailableAt.difference(DateTime.now());
+
+    return remaining.isNegative ? Duration.zero : remaining;
+  }
 
   Duration get _remainingBeforeStart {
     final remaining = _startAvailableAt.difference(DateTime.now());
@@ -545,12 +577,32 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
     }
 
     // 2. Pointage d'entrée effectué : scanner pour la sortie
+    // 2. Pointage d'entrée effectué : disponibilité du pointage de sortie
     if (_hasClockedIn || _isStarted) {
-      return _actionButton(
-        label: 'Scanner le QR Code pour la sortie',
-        icon: Icons.qr_code_scanner,
-        background: AppColors.orange,
-        onPressed: _submitHours,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _actionButton(
+            label: _canClockOut
+                ? 'Scanner le QR Code pour la sortie'
+                : 'Disponible dans ${_remainingBeforeEnd.inHours}h '
+                      '${_remainingBeforeEnd.inMinutes.remainder(60)}min',
+            icon: Icons.qr_code_scanner,
+            background: AppColors.orange,
+            enabled: _canClockOut,
+            onPressed: _submitHours,
+          ),
+
+          if (!_canClockOut) ...[
+            const SizedBox(height: 8),
+            const Text(
+              'Le pointage de sortie sera disponible 5 minutes '
+              'avant la fin de votre mission.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+            ),
+          ],
+        ],
       );
     }
 
@@ -597,7 +649,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
           if (!_canStart) ...[
             const SizedBox(height: 8),
             const Text(
-              'Le pointage sera disponible 10 minutes avant '
+              'Le pointage sera disponible 5 minutes avant '
               'le début de votre mission.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 11, color: AppColors.textSecondary),

@@ -23,9 +23,9 @@ class _MissionsScreenState extends State<MissionsScreen> {
     'Propositions',
     'À venir',
     'En cours',
-    'Passées',
-    'Annulées',
+    'En validation',
     'Terminé',
+    'Annulées',
   ];
 
   @override
@@ -89,9 +89,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
 
       switch (selectedTab) {
         case 0: // Propositions
-          return status == 'nouvelle' ||
-              status == 'proposée' ||
-              status == 'proposee';
+          return status == 'proposée' || status == 'proposee';
 
         case 1: // À venir
           return (status == 'acceptée' || status == 'acceptee') &&
@@ -100,22 +98,19 @@ class _MissionsScreenState extends State<MissionsScreen> {
         case 2: // En cours
           return status == 'en cours' || status == 'en_cours';
 
-        case 3: // Passées
-          return status == 'terminée' ||
-              status == 'terminee' ||
-              status == 'completed';
+        case 3: // En validation
+          return status == 'à valider' ||
+              status == 'a valider' ||
+              status == 'à_valider';
 
-        case 4: // Annulées
+        case 4: // Validées 
+          return status == 'validée' || status == 'validée';
+
+        case 5: // Annulées
           return status == 'annulée' ||
               status == 'annulee' ||
               status == 'cancelled' ||
               status == 'canceled';
-
-        case 5: // Terminé : missions à valider
-          return status == 'à valider' ||
-              status == 'a valider' ||
-              status == 'à_valider' ||
-              status == 'a_valider';
 
         default:
           return false;
