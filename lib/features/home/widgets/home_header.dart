@@ -78,7 +78,7 @@ class HomeHeader extends StatelessWidget {
             _getInitials(name),
             style: const TextStyle(
               color: AppColors.white,
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
             ),
           ),

@@ -112,7 +112,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                               title: Text(
                                 hours,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: AppColors.textPrimary,
                                 ),
                               ),
@@ -145,7 +145,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                               title: Text(
                                 hours,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: AppColors.textPrimary,
                                 ),
                               ),
@@ -179,7 +179,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                               title: Text(
                                 hours,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: AppColors.textPrimary,
                                 ),
                               ),
@@ -236,7 +236,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             child: Text(
               'Personnalisez vos disponibilités et les missions '
               'que vous souhaitez recevoir.',
-              style: TextStyle(color: Colors.white, fontSize: 11, height: 1.5),
+              style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
             ),
           ),
         ],

@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../missions/data/mission_service.dart';
 import '../../missions/models/mission_model.dart';
+import '../../statistics/data/employee_statistics_service.dart';
+import '../../statistics/models/employee_statistics_model.dart';
 
 class HomeProvider extends ChangeNotifier {
   final MissionService _missionService = MissionService();
@@ -91,5 +93,51 @@ class HomeProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> refresh() => loadMissions();
+  final EmployeeStatisticsService _statisticsService =
+      EmployeeStatisticsService();
+
+  EmployeeStatistics? _statistics;
+  bool _isStatisticsLoading = false;
+  String? _statisticsError;
+  String _statisticsPeriod = 'month';
+  DateTime _statisticsReferenceDate = DateTime.now();
+
+  EmployeeStatistics? get statistics => _statistics;
+  bool get isStatisticsLoading => _isStatisticsLoading;
+  String? get statisticsError => _statisticsError;
+  String get statisticsPeriod => _statisticsPeriod;
+  DateTime get statisticsReferenceDate => _statisticsReferenceDate;
+
+  String _formatApiDate(DateTime date) {
+    return '${date.year.toString().padLeft(4, '0')}-'
+        '${date.month.toString().padLeft(2, '0')}-'
+        '${date.day.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> loadStatistics({String? period, DateTime? referenceDate}) async {
+    if (period != null) _statisticsPeriod = period;
+    if (referenceDate != null) {
+      _statisticsReferenceDate = referenceDate;
+    }
+
+    _isStatisticsLoading = true;
+    _statisticsError = null;
+    notifyListeners();
+
+    try {
+      _statistics = await _statisticsService.getStatistics(
+        period: _statisticsPeriod,
+        referenceDate: _formatApiDate(_statisticsReferenceDate),
+      );
+    } catch (e) {
+      _statisticsError = e.toString().replaceFirst('Exception: ', '');
+    } finally {
+      _isStatisticsLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> refresh() async {
+    await Future.wait([loadMissions(), loadStatistics()]);
+  }
 }

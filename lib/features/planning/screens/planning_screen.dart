@@ -132,7 +132,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
                     '${missions.length} mission${missions.length > 1 ? 's' : ''}',
                     style: const TextStyle(
                       color: AppColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                   ),
                 ],
@@ -257,7 +257,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
               Text(
                 mission.start,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
@@ -266,7 +266,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
               Text(
                 mission.end,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   color: AppColors.textSecondary,
                 ),
               ),
@@ -311,7 +311,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
                           child: Text(
                             'MISSION CONFIRMÉE',
                             style: TextStyle(
-                              fontSize: 9,
+                              fontSize: 11,
                               letterSpacing: 0.7,
                               fontWeight: FontWeight.w700,
                               color: AppColors.green,
@@ -340,7 +340,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
                     Text(
                       mission.role,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -364,7 +364,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
                                 ? 'Adresse non renseignée'
                                 : mission.address,
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 13,
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -385,7 +385,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
                         Text(
                           '${mission.start} — ${mission.end}',
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
@@ -394,7 +394,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
                         Text(
                           '${mission.duration} h',
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: AppColors.navy,
                           ),
@@ -445,7 +445,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
             'Aucune mission acceptée n’est prévue pour cette journée.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               height: 1.5,
               color: AppColors.textSecondary,
             ),
@@ -470,7 +470,7 @@ class _PlanningScreenState extends State<PlanningScreen> {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: AppColors.red,
-              fontSize: 12,
+              fontSize: 13,
             ),
           ),
           const SizedBox(height: 10),

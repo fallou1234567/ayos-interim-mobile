@@ -421,7 +421,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                     const SizedBox(width: 6),
                     const Text(
                       'Assistance et communication',
-                      style: TextStyle(color: Colors.white70, fontSize: 11),
+                      style: TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                   ],
                 ),
@@ -634,7 +634,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                   _formatTime(message.createdAt),
                   style: TextStyle(
                     color: isMine ? Colors.white60 : AppColors.textSecondary,
-                    fontSize: 9,
+                    fontSize: 11,
                   ),
                 ),
 
@@ -698,7 +698,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
                         : "L'envoi de messages est désactivé.",
                     hintStyle: const TextStyle(
                       color: AppColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                     counterText: '',
                     filled: true,
@@ -757,7 +757,7 @@ class _MessagingScreenState extends State<MessagingScreen> {
 
           Text(
             '${_messageController.text.length}/$_maxLength caractères',
-            style: const TextStyle(fontSize: 9, color: AppColors.textSecondary),
+            style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
           ),
         ],
       ),

@@ -9,6 +9,7 @@ import '../providers/home_provider.dart';
 import '../../../shared/widgets/app_page_header.dart';
 import '../widgets/new_proposal_card.dart';
 import '../../missions/screens/mission_detail_sheet.dart';
+import '../../statistics/widgets/statistics_summary_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,7 +25,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      context.read<HomeProvider>().loadMissions();
+
+      final provider = context.read<HomeProvider>();
+
+      provider.loadMissions();
+      provider.loadStatistics(period: 'month');
     });
   }
 
@@ -84,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Text(
         status,
         style: TextStyle(
-          fontSize: 9,
+          fontSize: 11,
           fontWeight: FontWeight.w600,
           color: foreground,
         ),
@@ -114,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: Text(
                   mission.client,
-                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ),
             ],
@@ -195,7 +200,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 label,
-                style: const TextStyle(color: Colors.white54, fontSize: 9),
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
               ),
               const SizedBox(height: 4),
               Text(
@@ -275,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       mission.client,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
@@ -304,7 +309,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Text(
                           '${group.length} ${group.length > 1 ? 'journées' : 'journée'}',
                           style: const TextStyle(
-                            fontSize: 9,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: AppColors.navy,
                           ),
@@ -339,7 +344,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(
             provider.errorMessage ?? 'Impossible de charger les missions.',
-            style: const TextStyle(color: AppColors.red, fontSize: 12),
+            style: const TextStyle(color: AppColors.red, fontSize: 13),
           ),
           const SizedBox(height: 8),
           TextButton.icon(
@@ -410,8 +415,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 //     color: AppColors.textSecondary,
                 //   ),
                 // ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 0),
+
                 const NewProposalCard(),
+
+                const SizedBox(height: 22),
+
+                const StatisticsSummaryCard(),
+
                 const SizedBox(height: 25),
 
                 const Text(
@@ -524,7 +535,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Text(
         message,
-        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
       ),
     );
   }

@@ -10,5 +10,7 @@ class ApiEndpoints {
   static const String me = '/auth/me';
   static const String updateProfile = '/users/me';
   static const String missions = '/missions';
+  static const String employeeStatistics = '/employees/me/statistics';
+  static const String employeePhoto = '/employees/me/photo';
   
 }

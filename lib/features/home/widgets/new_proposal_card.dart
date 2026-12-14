@@ -52,7 +52,7 @@ class NewProposalCard extends StatelessWidget {
                     Text(
                       'Nouvelle proposition',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
@@ -61,7 +61,7 @@ class NewProposalCard extends StatelessWidget {
                     Text(
                       'À consulter maintenant',
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color: AppColors.textSecondary,
                       ),
                     ),

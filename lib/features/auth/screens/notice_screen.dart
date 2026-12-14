@@ -167,7 +167,7 @@ class _NoticeScreenState extends State<NoticeScreen> {
                     'Version ${document.version}',
                     style: const TextStyle(
                       color: AppColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: 13,
                     ),
                   ),
                   const Divider(),
@@ -302,7 +302,7 @@ class _NoticeScreenState extends State<NoticeScreen> {
                 Text(
                   'Version ${_employeeNotice!.version}',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: AppColors.textSecondary,
                   ),
                 ),

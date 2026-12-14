@@ -300,7 +300,7 @@ class _SkillsScreenState extends State<SkillsScreen> {
             child: Text(
               'Mettez en valeur vos savoir-faire pour mieux '
               'présenter votre profil professionnel.',
-              style: TextStyle(color: Colors.white, fontSize: 11, height: 1.5),
+              style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
             ),
           ),
         ],
@@ -322,7 +322,7 @@ class _SkillsScreenState extends State<SkillsScreen> {
               'Aucune compétence ajoutée. Choisissez une suggestion '
               'ou saisissez une compétence ci-dessous.',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 height: 1.5,
                 color: AppColors.textSecondary,
               ),

@@ -247,7 +247,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           'Mot de passe oublié ?',
                           style: TextStyle(
                             color: AppColors.navy,
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -342,7 +342,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               errorMessage!,
                               style: const TextStyle(
                                 color: Colors.red,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             ),
                           ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +7,7 @@ import 'core/theme/theme_provider.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/home/providers/home_provider.dart';
 import 'shared/navigation/app_navigation.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 class AyosApp extends StatelessWidget {
   const AyosApp({super.key});
@@ -36,9 +36,20 @@ class _ThemedApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'AYOS',
       debugShowCheckedModeBanner: false,
+
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeProvider.themeMode,
+
+      locale: const Locale('fr', 'FR'),
+      supportedLocales: const [Locale('fr', 'FR'), Locale('en', 'US')],
+
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+
       routerConfig: appRouter,
     );
   }

@@ -90,7 +90,7 @@ class AppPageHeader extends StatelessWidget {
             children: [
               Expanded(
                 child: Image.asset(
-                  'assets/images/logo2.png',
+                  'assets/images/LogoAyos2.png',
                   height: 42,
                   alignment: Alignment.centerLeft,
                   fit: BoxFit.contain,

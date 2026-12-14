@@ -5,6 +5,8 @@ import '../../../core/storage/token_storage.dart';
 import '../data/auth_service.dart';
 import '../models/user_model.dart';
 import '../services/notice_service.dart';
+import 'dart:io';
+import '../../profile/data/profile_photo_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   final AuthService _authService = AuthService();
@@ -12,6 +14,14 @@ class AuthProvider extends ChangeNotifier {
   UserModel? _user;
   bool _isLoading = false;
   String? _errorMessage;
+
+  final ProfilePhotoService _profilePhotoService = ProfilePhotoService();
+
+String? _profilePhotoDataUrl;
+bool _isUploadingPhoto = false;
+
+String? get profilePhotoDataUrl => _profilePhotoDataUrl;
+bool get isUploadingPhoto => _isUploadingPhoto;
 
   Map<String, dynamic>? _legalStatus;
   bool _isLegalStatusLoading = false;
@@ -208,4 +218,25 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+  Future<bool> uploadProfilePhoto(File file) async {
+  _isUploadingPhoto = true;
+  _errorMessage = null;
+  notifyListeners();
+
+  try {
+    final result = await _profilePhotoService.uploadPhoto(file);
+
+    _profilePhotoDataUrl = result['photoDataUrl']?.toString();
+
+    return _profilePhotoDataUrl != null &&
+        _profilePhotoDataUrl!.isNotEmpty;
+  } catch (e) {
+    _errorMessage = e.toString().replaceFirst('Exception: ', '');
+    return false;
+  } finally {
+    _isUploadingPhoto = false;
+    notifyListeners();
+  }
+}
+
 }

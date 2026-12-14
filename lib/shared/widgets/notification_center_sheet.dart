@@ -444,7 +444,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
                                             Text(
                                               'Mission ${item.missionReference}',
                                               style: const TextStyle(
-                                                fontSize: 12,
+                                                fontSize: 13,
                                                 color: navy,
                                               ),
                                             ),
@@ -453,7 +453,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
                                           Text(
                                             _formatDate(item.createdAt),
                                             style: const TextStyle(
-                                              fontSize: 12,
+                                              fontSize: 13,
                                               color: muted,
                                             ),
                                           ),
@@ -489,7 +489,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
                   Expanded(
                     child: Text(
                       '$_unreadCount notification(s) non lue(s)',
-                      style: const TextStyle(color: muted, fontSize: 12),
+                      style: const TextStyle(color: muted, fontSize: 13),
                     ),
                   ),
                   TextButton(
@@ -527,7 +527,7 @@ class _NotificationCenterSheetState extends State<NotificationCenterSheet> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: selected ? FontWeight.bold : FontWeight.normal,
             ),
           ),

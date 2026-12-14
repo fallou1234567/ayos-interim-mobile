@@ -211,7 +211,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                 //         'AY',
                 //         style: TextStyle(
                 //           color: Colors.white,
-                //           fontSize: 11,
+                //           fontSize: 13,
                 //           fontWeight: FontWeight.w700,
                 //         ),
                 //       ),
@@ -222,7 +222,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                 // const Text(
                 //   'MON ACTIVITÉ',
                 //   style: TextStyle(
-                //     fontSize: 9,
+                //     fontSize: 11,
                 //     letterSpacing: 1.5,
                 //     fontWeight: FontWeight.w700,
                 //     color: AppColors.navy,
@@ -350,7 +350,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                   _initials(mission),
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 9,
+                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -363,7 +363,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                     Text(
                       mission.client,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
@@ -372,7 +372,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                     Text(
                       mission.role,
                       style: const TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -392,7 +392,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                               ? '${_formatDate(group.first.date)} au ${_formatDate(group.last.date)}'
                               : _formatDate(mission.date),
                           style: const TextStyle(
-                            fontSize: 9,
+                            fontSize: 11,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -404,7 +404,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                         Text(
                           '${mission.start} — ${mission.end}',
                           style: const TextStyle(
-                            fontSize: 9,
+                            fontSize: 11,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -415,7 +415,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
                       Text(
                         '${group.length} ${group.length > 1 ? 'journées regroupées' : 'journée'}',
                         style: const TextStyle(
-                          fontSize: 9,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: AppColors.navy,
                         ),
@@ -502,7 +502,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
             messages[selectedTab],
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: AppColors.textSecondary,
             ),
           ),
@@ -525,7 +525,7 @@ class _MissionsScreenState extends State<MissionsScreen> {
           Text(
             provider.errorMessage ?? 'Impossible de charger les missions.',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.red, fontSize: 12),
+            style: const TextStyle(color: AppColors.red, fontSize: 13),
           ),
           const SizedBox(height: 10),
           ElevatedButton.icon(

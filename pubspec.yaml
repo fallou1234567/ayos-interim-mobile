@@ -2,7 +2,7 @@ name: ayostaff
 description: "Application mobile AYOS Intérim"
 publish_to: 'none'
 
-version: 1.0.1+8
+version: 1.0.1+9
 environment:
   sdk: ^3.10.0
 
@@ -23,6 +23,8 @@ dependencies:
   file_picker: ^11.0.3
   mobile_scanner: ^7.4.2
   uuid: ^4.6.0
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:

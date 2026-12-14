@@ -90,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   AppConstants.appSubtitle,
                   style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 11,
+                    fontSize: 13,
                     letterSpacing: 3,
                     fontWeight: FontWeight.w500,
                   ),

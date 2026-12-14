@@ -1,11 +1,16 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../auth/providers/auth_provider.dart';
 import 'personal_information_screen.dart';
 import 'preferences_screen.dart';
 import 'skills_screen.dart';
-import 'package:go_router/go_router.dart';
+import 'package:file_picker/file_picker.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -26,6 +31,20 @@ class ProfileScreen extends StatelessWidget {
         ((firstName.isNotEmpty ? firstName[0] : '') +
                 (lastName.isNotEmpty ? lastName[0] : ''))
             .toUpperCase();
+
+    // Photo reçue depuis l'API sous forme data:image/...;base64,...
+    ImageProvider? profileImage;
+
+    final photoDataUrl = authProvider.profilePhotoDataUrl;
+
+    if (photoDataUrl != null && photoDataUrl.contains(',')) {
+      try {
+        final imageBytes = base64Decode(photoDataUrl.split(',').last);
+        profileImage = MemoryImage(imageBytes);
+      } catch (_) {
+        profileImage = null;
+      }
+    }
 
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
@@ -51,19 +70,53 @@ class ProfileScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 32,
-                  backgroundColor: const Color(0xFFE8F0FE),
-                  child: Text(
-                    initials.isEmpty ? 'AY' : initials,
-                    style: const TextStyle(
-                      color: Color(0xFF2457C5),
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
+                // Avatar avec bouton de modification
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    CircleAvatar(
+                      radius: 32,
+                      backgroundColor: const Color(0xFFE8F0FE),
+                      backgroundImage: profileImage,
+                      child: profileImage == null
+                          ? Text(
+                              initials.isEmpty ? 'AY' : initials,
+                              style: const TextStyle(
+                                color: Color(0xFF2457C5),
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )
+                          : null,
                     ),
-                  ),
+
+                    Positioned(
+                      right: -3,
+                      bottom: -3,
+                      child: Material(
+                        color: const Color(0xFF2457C5),
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: authProvider.isUploadingPhoto
+                              ? null
+                              : () => _pickAndUploadPhoto(context),
+                          child: const Padding(
+                            padding: EdgeInsets.all(7),
+                            child: Icon(
+                              Icons.camera_alt,
+                              size: 15,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+
                 const SizedBox(width: 16),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,7 +141,7 @@ class ProfileScreen extends StatelessWidget {
                         user?.role ?? 'Utilisateur',
                         style: const TextStyle(
                           color: Color(0xFF2457C5),
-                          fontSize: 12,
+                          fontSize: 13,
                         ),
                       ),
                     ],
@@ -170,6 +223,153 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // Sélection et envoi de la photo
+  Future<void> _pickAndUploadPhoto(BuildContext context) async {
+    try {
+      final result = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png'],
+        withData: false,
+      );
+
+      if (result == null || result.files.isEmpty) return;
+
+      final selectedFile = result.files.single;
+
+      if (selectedFile.path == null) {
+        _showMessage(context, 'Impossible de lire le fichier sélectionné.');
+        return;
+      }
+
+      final file = File(selectedFile.path!);
+      final extension = selectedFile.extension?.toLowerCase();
+
+      // Vérification du format
+      if (!['jpg', 'jpeg', 'png'].contains(extension)) {
+        _showMessage(
+          context,
+          'Format non autorisé. Choisissez une image JPG ou PNG.',
+        );
+        return;
+      }
+
+      // Vérification de la taille : 2 Mo maximum
+      final fileSize = await file.length();
+
+      if (fileSize > 2 * 1024 * 1024) {
+        if (context.mounted) {
+          _showMessage(context, 'La photo ne doit pas dépasser 2 Mo.');
+        }
+        return;
+      }
+
+      if (!context.mounted) return;
+
+      // Aperçu et confirmation
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) {
+          return Consumer<AuthProvider>(
+            builder: (context, provider, child) {
+              return AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                title: const Text(
+                  'Modifier ma photo',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(100),
+                      child: Image.file(
+                        file,
+                        width: 150,
+                        height: 150,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    const Text(
+                      'Souhaitez-vous utiliser cette photo pour votre profil ?',
+                      textAlign: TextAlign.center,
+                    ),
+                    if (provider.isUploadingPhoto) ...[
+                      const SizedBox(height: 20),
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Envoi de la photo...',
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ],
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: provider.isUploadingPhoto
+                        ? null
+                        : () => Navigator.pop(dialogContext),
+                    child: const Text('Annuler'),
+                  ),
+                  FilledButton(
+                    onPressed: provider.isUploadingPhoto
+                        ? null
+                        : () async {
+                            final success = await provider.uploadProfilePhoto(
+                              file,
+                            );
+
+                            if (!dialogContext.mounted) return;
+
+                            if (success) {
+                              Navigator.pop(dialogContext);
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Photo de profil mise à jour avec succès.',
+                                  ),
+                                  backgroundColor: Colors.green,
+                                ),
+                              );
+                            } else {
+                              final message =
+                                  provider.errorMessage ??
+                                  'Impossible de modifier la photo.';
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(message),
+                                  backgroundColor: Colors.red,
+                                ),
+                              );
+                            }
+                          },
+                    child: const Text('Confirmer'),
+                  ),
+                ],
+              );
+            },
+          );
+        },
+      );
+    } catch (e) {
+      if (context.mounted) {
+        _showMessage(context, 'Erreur : $e');
+      }
+    }
+  }
+
+  void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Widget _menuItem(
     BuildContext context, {
     required IconData icon,
@@ -239,8 +439,6 @@ class ProfileScreen extends StatelessWidget {
 
     if (!context.mounted) return;
 
-    // Supprime les anciennes pages de navigation
-    // et redirige l'utilisateur vers la connexion.
     context.go('/login');
   }
 }

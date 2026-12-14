@@ -40,7 +40,7 @@ class GreetingSection extends StatelessWidget {
         Text(
           _formatDate(DateTime.now()),
           style: const TextStyle(
-            fontSize: 9,
+            fontSize: 11,
             letterSpacing: 1.5,
             fontWeight: FontWeight.w700,
             color: AppColors.navy,
@@ -59,7 +59,7 @@ class GreetingSection extends StatelessWidget {
         const Text(
           'Une nouvelle mission vous attend.',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 13,
             color: AppColors.textSecondary,
           ),
         ),

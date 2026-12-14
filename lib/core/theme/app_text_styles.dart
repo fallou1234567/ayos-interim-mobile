@@ -30,13 +30,13 @@ class AppTextStyles {
   );
 
   static const bodySmall = TextStyle(
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
   );
 
   static const label = TextStyle(
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
   );

@@ -42,24 +42,9 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
   bool get _isStarted => _status == 'en cours' || _status == 'en_cours';
 
   bool get _isCompleted => _status == 'terminée' || _status == 'terminee';
-
-  // DateTime get _missionStart {
-  //   final parts = widget.mission.start.split(':');
-  //   final hour = int.tryParse(parts.first) ?? 0;
-  //   final minute = parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0;
-
-  //   return DateTime(
-  //     widget.mission.date.year,
-  //     widget.mission.date.month,
-  //     widget.mission.date.day,
-  //     hour,
-  //     minute,
-  //   );
-  // }
-
-  // bool get _canCancel =>
-  //     _isAccepted &&
-  //     _missionStart.difference(DateTime.now()) > const Duration(hours: 24);
+  String? _feedbackMessage;
+  bool _feedbackIsError = false;
+  bool _actionCompleted = false;
 
   Timer? _startAvailabilityTimer;
 
@@ -154,6 +139,15 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
     });
   }
 
+  void _showFeedback(String message, {bool isError = false}) {
+    if (!mounted) return;
+
+    setState(() {
+      _feedbackMessage = message;
+      _feedbackIsError = isError;
+    });
+  }
+
   String _formatDate(DateTime date) {
     const months = [
       'janvier',
@@ -177,32 +171,31 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
     Future<void> Function() action, {
     required String successMessage,
   }) async {
-    if (_isLoading) return;
+    if (_isLoading || _actionCompleted) return;
 
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _feedbackMessage = null;
+    });
 
     try {
       await action();
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(successMessage)));
+      setState(() {
+        _actionCompleted = true;
+      });
 
-      // Fermer la fiche après la réussite de l'action.
-      Navigator.of(context).pop();
+      _showFeedback(successMessage);
 
-      // Actualiser la liste des missions.
       await widget.onUpdated?.call();
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: AppColors.red,
-        ),
+      _showFeedback(
+        e.toString().replaceFirst('Exception: ', ''),
+        isError: true,
       );
     } finally {
       if (mounted) {
@@ -378,12 +371,21 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
   }
 
   Future<void> _start() async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+      _feedbackMessage = null;
+    });
+
     try {
       debugPrint('========== DEBUT POINTAGE ENTREE ==========');
 
       final qrToken = await _scanQrCode();
 
-      if (!mounted || qrToken == null) {
+      if (!mounted) return;
+
+      if (qrToken == null) {
         debugPrint('POINTAGE ANNULE : aucun token');
         return;
       }
@@ -398,42 +400,56 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
       );
 
       debugPrint('POINTAGE ENTREE REUSSI');
+
       if (!mounted) return;
 
       setState(() {
         _hasClockedIn = true;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Pointage d’entrée enregistré avec succès.'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      _showFeedback('Pointage d’entrée enregistré avec succès.');
 
-      await widget.onUpdated?.call();
+      try {
+        await widget.onUpdated?.call();
+      } catch (e) {
+        debugPrint('Erreur actualisation missions : $e');
+      }
     } catch (e, stackTrace) {
       debugPrint('ERREUR POINTAGE ENTREE : $e');
       debugPrint('$stackTrace');
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: Colors.red,
-        ),
+      _showFeedback(
+        e.toString().replaceFirst('Exception: ', ''),
+        isError: true,
       );
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
   Future<void> _submitHours() async {
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+      _feedbackMessage = null;
+    });
+
     try {
       debugPrint('========== DEBUT POINTAGE SORTIE ==========');
 
       final qrToken = await _scanQrCode();
 
-      if (!mounted || qrToken == null) return;
+      if (!mounted) return;
+
+      if (qrToken == null) {
+        debugPrint('POINTAGE SORTIE ANNULE : aucun token');
+        return;
+      }
 
       await _service.submitMissionHours(
         reference: widget.mission.id,
@@ -448,27 +464,76 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
         _hasClockedOut = true;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Pointage de sortie enregistré avec succès.'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      _showFeedback('Pointage de sortie enregistré avec succès.');
 
-      await widget.onUpdated?.call();
+      try {
+        await widget.onUpdated?.call();
+      } catch (e) {
+        debugPrint('Erreur actualisation missions : $e');
+      }
     } catch (e, stackTrace) {
       debugPrint('ERREUR POINTAGE SORTIE : $e');
       debugPrint('$stackTrace');
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: Colors.red,
-        ),
+      _showFeedback(
+        e.toString().replaceFirst('Exception: ', ''),
+        isError: true,
       );
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
+  }
+
+  Widget _buildFeedback() {
+    if (_feedbackMessage == null) {
+      return const SizedBox.shrink();
+    }
+
+    final color = _feedbackIsError ? AppColors.red : Colors.green;
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 15),
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            _feedbackIsError ? Icons.error_outline : Icons.check_circle_outline,
+            color: color,
+            size: 21,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              _feedbackMessage!,
+              style: TextStyle(
+                color: color,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          InkWell(
+            onTap: () {
+              setState(() {
+                _feedbackMessage = null;
+              });
+            },
+            child: Icon(Icons.close, size: 17, color: color),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _infoTile(
@@ -512,7 +577,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
                 Text(
                   value,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -599,7 +664,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
               'Le pointage de sortie sera disponible 5 minutes '
               'avant la fin de votre mission.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),
           ],
         ],
@@ -652,7 +717,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
               'Le pointage sera disponible 5 minutes avant '
               'le début de votre mission.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
+              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),
           ],
         ],
@@ -706,7 +771,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
                     statusLabel.toUpperCase(),
                     style: const TextStyle(
                       color: AppColors.orange,
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.5,
                     ),
@@ -856,7 +921,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
                                 Text(
                                   statusLabel,
                                   style: const TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.navy,
                                   ),
@@ -874,7 +939,7 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
                                       ? 'Consultez les informations de cette mission avant de répondre à la proposition.'
                                       : 'Consultez les informations de votre mission.',
                                   style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 13,
                                     color: AppColors.textSecondary,
                                   ),
                                 ),
@@ -884,13 +949,17 @@ class _MissionDetailSheetState extends State<MissionDetailSheet> {
                         ],
                       ),
                     ),
+                    // Messages de validation et d'erreur
+                    _buildFeedback(),
+
                     const SizedBox(height: 18),
+
                     if (_isLoading)
                       const Padding(
                         padding: EdgeInsets.all(12),
                         child: CircularProgressIndicator(),
                       )
-                    else
+                    else if (!_actionCompleted)
                       _buildActions(),
                     const SizedBox(height: 10),
                     SizedBox(

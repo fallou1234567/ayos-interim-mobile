@@ -338,7 +338,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                   Text(
                     'Statut : ${_statusLabel(document.status)}',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: _statusColor(document.status),
                     ),
@@ -347,7 +347,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                   Text(
                     'Envoyé le ${_formatDate(document.uploadedAt)}',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 13,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -358,7 +358,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                       'Commentaire de vérification',
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        fontSize: 12,
+                        fontSize: 13,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -366,7 +366,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                     Text(
                       document.reviewNote!,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -396,7 +396,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                     'Ce document a été refusé. Consultez le commentaire '
                     'de vérification avant de le renvoyer.',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -431,7 +431,7 @@ const SizedBox(height: 0),
               const Text(
                 'DOSSIER ADMINISTRATIF',
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   letterSpacing: 1.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.navy,
@@ -494,7 +494,7 @@ const SizedBox(height: 0),
                     Text(
                       '$_providedCount/${_documentTypes.length} envoyées',
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -518,7 +518,7 @@ const SizedBox(height: 0),
                     child: Text(
                       'Envoi du document en cours…',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -549,7 +549,7 @@ const SizedBox(height: 0),
             child: Text(
               _errorMessage ?? 'Une erreur est survenue.',
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 height: 1.5,
                 color: AppColors.textPrimary,
               ),
@@ -584,7 +584,7 @@ const SizedBox(height: 0),
   //           'AY',
   //           style: TextStyle(
   //             color: Colors.white,
-  //             fontSize: 11,
+  //             fontSize: 13,
   //             fontWeight: FontWeight.w700,
   //           ),
   //         ),
@@ -622,7 +622,7 @@ const SizedBox(height: 0),
                       'sur ${_documentTypes.length}',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -632,7 +632,7 @@ const SizedBox(height: 0),
                       'Suivez leur vérification par AYOS.',
                       style: const TextStyle(
                         color: Colors.white70,
-                        fontSize: 9,
+                        fontSize: 11,
                       ),
                     ),
                   ],
@@ -653,7 +653,7 @@ const SizedBox(height: 0),
           const SizedBox(height: 7),
           Text(
             '${(_progress * 100).round()} % vérifié',
-            style: const TextStyle(color: Colors.white70, fontSize: 9),
+            style: const TextStyle(color: Colors.white70, fontSize: 11),
           ),
         ],
       ),
@@ -717,7 +717,7 @@ const SizedBox(height: 0),
                     Text(
                       type.title,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
@@ -728,7 +728,7 @@ const SizedBox(height: 0),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -736,7 +736,7 @@ const SizedBox(height: 0),
                     Text(
                       status,
                       style: TextStyle(
-                        fontSize: 9,
+                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: statusColor,
                       ),
@@ -746,7 +746,7 @@ const SizedBox(height: 0),
                       Text(
                         'Envoyé le ${_formatDate(document.uploadedAt)}',
                         style: const TextStyle(
-                          fontSize: 9,
+                          fontSize: 11,
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -807,7 +807,7 @@ const SizedBox(height: 0),
                   'sécurisée. Ne partagez pas vos pièces administratives '
                   'avec des personnes non autorisées.',
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 11,
                     height: 1.5,
                     color: AppColors.textSecondary,
                   ),
